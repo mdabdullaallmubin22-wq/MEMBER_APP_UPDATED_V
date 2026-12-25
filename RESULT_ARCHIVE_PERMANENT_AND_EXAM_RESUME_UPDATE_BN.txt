@@ -1,0 +1,8 @@
+মূল Member ZIP অক্ষত রেখে ফলাফল ও পরীক্ষা সেশন সংশোধন:
+- Admin একবার কোনো ফাইলের ফলাফল প্রকাশ করলে Member App-এ সেই প্রকাশিত ফলাফল OFF করার পরও দেখা যাবে।
+- OFF অবস্থায় নতুন জমা ফলাফল private memberExamResults/local archive-এ সেভ হবে; পরবর্তী ON-এ প্রকাশিত archive-এ যুক্ত হবে।
+- ফলাফল কার্ড/আর্কাইভের Hide CSS ও একাধিক পরস্পরবিরোধী release guard সরানো হয়েছে।
+- পরীক্ষার প্রতিটি উত্তর ও timer localStorage session-এ স্বয়ংক্রিয়ভাবে সেভ হয়; Save Lock OFF করলেও সেশন মুছে যায় না।
+- অ্যাপ বন্ধ/ব্যাকগ্রাউন্ডে গেলে active exam session সেভ হয়; একই ফাইলের পরীক্ষা আবার খুললে উত্তর ও সময় restore হয়।
+- Submit সম্পন্ন হলে তবেই exam session clear হয়।
+- মূল Member features, scan, questions, routines, chat ও অন্যান্য পেজ মূল ZIP থেকে রাখা হয়েছে।
