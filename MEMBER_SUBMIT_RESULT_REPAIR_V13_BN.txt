@@ -1,0 +1,21 @@
+MEMBER SUBMIT + RESULT VISIBILITY + EXAM UI REPAIR (V13)
+
+১) সাবমিটের গতি:
+- ফলাফল localStorage archive-এ আগে synchronously commit হয়; IndexedDB backup ও Firebase sync background-এ চলে।
+- Firebase import/network write-এর জন্য Submit বাটন আটকে থাকে না।
+- Firebase write ব্যর্থ হলেও local result archive থাকে; Console-এ sync failure log হয়।
+- Submit success হওয়ার পর modal delay ছাড়াই বন্ধ হয়ে ফলাফল পেজ খোলে।
+
+২) ফলাফল প্রকাশের সেটিং:
+- Admin-এর বর্তমান key autoPublishAfterMinute এবং legacy publishResultsManual—দুটিই ON হিসেবে পড়া হয়।
+- ON থাকলে Member নিজের private memberExamResults থেকে attempt archive-এ নিয়ে ফলাফল কার্ড দেখায়।
+- OFF থাকলে আগে published archive-এ থাকা ফলাফল দৃশ্যমান থাকে; নতুন private attempt প্রকাশ হয় না।
+- Settings/নিজের attempt/published archive—তিনটি Firebase listener আগের মতো live refresh করে।
+
+৩) পরীক্ষা পেজ:
+- প্রশ্ন/উদ্দীপক/চিত্র/অপশন/উত্তর ডেটা ও নির্বাচন logic অপরিবর্তিত রেখে responsive clean UI override যোগ করা হয়েছে।
+- ছোট স্ক্রিনে একটি কলামে অপশন, বড় স্ক্রিনে দুই কলাম; স্পষ্ট serial, stimulus, question এবং selected state।
+- Service worker cache v15।
+
+পরীক্ষা:
+- Source-level checks চালানো হয়েছে; বাস্তব Firebase Rules, আলাদা Android device, live submit এবং Admin/Member account দিয়ে end-to-end পরীক্ষা এই পরিবেশে সম্ভব হয়নি।
