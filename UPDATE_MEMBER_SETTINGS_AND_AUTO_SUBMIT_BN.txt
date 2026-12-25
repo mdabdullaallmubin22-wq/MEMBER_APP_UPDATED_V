@@ -1,0 +1,6 @@
+Member App update
+- পরীক্ষা সেটিংয়ের maxAttempts সীমা অনুযায়ী পরীক্ষা শুরুর আগে সীমা যাচাই।
+- সীমা শেষ হলে পরীক্ষা শুরু বন্ধ এবং পরীক্ষা দিন বাটনের মাঝখানে লক চিহ্ন।
+- Admin autoSubmitOnExit ON থাকলে অ্যাপ/পেজ background বা pagehide হলে বর্তমান পরীক্ষার submit flow শুরু।
+- Firebase examSettings realtime listener দিয়ে সেটিং গ্রহণ।
+দ্রষ্টব্য: অ্যাপ force-stop/OS kill বা নেটওয়ার্ক বিচ্ছিন্নতায় pagehide নির্ভরযোগ্যভাবে চলবে—এ নিশ্চয়তা নেই।
