@@ -1,0 +1,9 @@
+ABDULLA QUIZ APP — MEMBER RESULT SYNC REPAIR
+- পরীক্ষার Submit-এর আগে local result archive এবং Firebase memberExamResults write await করা হয়।
+- Results page খোলার সময় Admin-এর porikkha/examSettings/<subjectId> থেকে publishResultsManual / autoPublishAfterMinute live পড়া হয়।
+- নিজের porikkha/memberExamResults/<subjectId>/<DeviceID> এবং porikkha/publishedExamResults/<subjectId> থেকে নিজের attempt sync করা হয়।
+- Admin setting, নিজের submitted result এবং published result—তিন নোডে realtime listener যুক্ত।
+- Admin ফলাফল প্রকাশ ON থাকলে নিজের সেভ করা ফলাফল Member-এর ফলাফল পেজে দেখা যায়; OFF হলে লক দেখায়।
+- পুরোনো local history key ও result archive রাখা হয়েছে; নতুন attempt append হয়, পুরোনো attempt replace/delete হয় না।
+- Results list-এ compact 3D card styling যোগ করা হয়েছে।
+- Service worker cache version v7 করা হয়েছে।
