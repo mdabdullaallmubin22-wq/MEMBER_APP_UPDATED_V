@@ -1,0 +1,13 @@
+PORIKKHA MEMBER APP — PERMANENT RELEASE VISIBILITY + PRIVATE NEW ATTEMPTS
+
+এই আপডেটে মূল Member App-এর index.html-এ ফলাফল প্রদর্শনের release filtering সংশোধন করা হয়েছে।
+১) Admin-এর ফলাফল প্রকাশ ON থাকলে সংরক্ষিত attempt Member ফলাফল পেজে দেখা যাবে।
+২) Admin OFF করলে আগে publishedExamResults-এ থাকা attempt-গুলো দেখা যাবে; OFF অবস্থায় নতুন submit করা attempt স্থানীয় archive/memberExamResults-এ সংরক্ষিত থাকবে, কিন্তু published attempt ID-তে না থাকলে Member ফলাফল পেজে দেখানো হবে না।
+৩) Admin আবার ON করে archive publish করলে published attempt ID তালিকা আপডেট হবে এবং নতুন attempt-ও দেখা যাবে।
+৪) পুরোনো localStorage/IndexedDB archive, Firebase memberExamResults ও publishedExamResults ডেটা মুছে ফেলা বা reset করা হয়নি।
+৫) Active exam-এর উত্তর ও elapsed timer localStorage session-এ auto-save/restore আগের মতো রাখা হয়েছে; submit সফল না হওয়া পর্যন্ত session clear করা হয় না।
+৬) Service worker cache v11 করা হয়েছে।
+
+গুরুত্বপূর্ণ সীমা:
+- Admin ও Member একই Firebase project/database এবং সঠিক Realtime Database Rules ব্যবহার করতে হবে।
+- Firebase permission, live sync, Android process-kill recovery ও সব বাটনের বাস্তব device test এই build environment-এ করা সম্ভব হয়নি। Hosting-এ deploy করে দুইটি আলাদা device/account দিয়ে যাচাই করুন।
