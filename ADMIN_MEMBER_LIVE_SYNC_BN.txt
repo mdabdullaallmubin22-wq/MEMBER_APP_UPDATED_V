@@ -1,0 +1,18 @@
+ADMIN + MEMBER LIVE QUESTION SYNC UPDATE
+
+- Member App একই Firebase project shob-2e35d-এর
+  porikkha/questionBanks/<পরীক্ষা-ফাইল-ID> নোডে Admin-এর প্রশ্নের realtime
+  আপডেট শোনে এবং প্রশ্ন তালিকা স্থানীয়ভাবে রিফ্রেশ করে।
+- Admin থেকে নতুন প্রশ্ন, সংশোধন বা সব প্রশ্ন ডিলিট হলে shared Firebase bank
+  থেকেই Member App আপডেট পায়।
+- Member-এর নিজের স্ক্যান/প্রশ্ন সংরক্ষণের আগের ফিচার রাখা হয়েছে।
+- Service worker cache version v5 করা হয়েছে, যাতে নতুন sync code লোড হয়।
+
+প্রয়োজনীয় প্রকাশ/সেটআপ:
+১) Admin ও Member—দুই অ্যাপ একই Firebase project/database shob-2e35d ব্যবহার
+   করবে।
+২) Firebase Rules-এ Member-কে questionBanks পড়ার অনুমতি এবং Admin-কে
+   questionBanks লেখার অনুমতি দিন। Rules অনুমতি না দিলে realtime sync হবে না।
+৩) দুই অ্যাপ আপডেট করে একবার বন্ধ করে পুনরায় খুলুন/রিফ্রেশ করুন।
+৪) Firebase Rules-এর নিরাপত্তা ও আলাদা ডিভাইসে পরীক্ষা ছাড়া production sync
+   নিশ্চিত বলা যাবে না।
