@@ -1,0 +1,7 @@
+লাইভ স্থায়ী ফলাফল আর্কাইভ
+
+- Admin OFF থাকলে নতুন সাবমিট করা ফলাফল memberExamResults-এ সেভ থাকে এবং Member-এর প্রকাশিত ফলাফল কার্ডে দেখা যায় না।
+- আগে publishedExamResults-এ প্রকাশিত সব ফলাফল OFF হলেও দৃশ্যমান থাকে।
+- Admin ON করলে pending ফলাফল Admin থেকে published archive-এ যোগ হয়।
+- Member App-এর Firebase onValue listener সেটিং, নিজের জমা এবং published archive পরিবর্তন শুনে ফলাফল তালিকা আপডেট করে।
+- পুরোনো local archive/IndexedDB/Firebase ফলাফল ডিলিট করা হয় না।
