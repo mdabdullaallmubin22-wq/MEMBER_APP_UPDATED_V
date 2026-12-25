@@ -1,0 +1,1 @@
+আপডেট: পরীক্ষার প্রশ্নে উদ্দীপক ছবি ও অপশন ছবি প্রদর্শন। Admin-এর questionBanks data schema-এর stimulusImage ও optionImages field ব্যবহার করে।
